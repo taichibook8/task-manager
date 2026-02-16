@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTagStore } from '@/lib/stores/tagStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 import { Button } from '../ui/Button';
 
@@ -18,7 +18,7 @@ const PRESET_COLORS = [
 ];
 
 export function TagManager() {
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const { tags, fetchTags, createTag, deleteTag, isLoading, error } = useTagStore();
 

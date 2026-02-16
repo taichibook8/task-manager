@@ -3,7 +3,7 @@
 import { useEffect, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import { useCalendarStore } from '@/lib/stores/calendarStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 
 const SHORTCUT_NEW_TASK = 'shortcut-new-task';
@@ -95,7 +95,7 @@ export const KEYBOARD_SHORTCUTS = SHORTCUT_KEYS;
 
 /** Returns shortcuts with descriptions translated for the current locale. */
 export function useKeyboardShortcutsDescriptions() {
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     return SHORTCUT_KEYS.map(({ key, descriptionKey }) => ({
         key,

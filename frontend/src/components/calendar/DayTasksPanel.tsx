@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useTaskStore } from '@/lib/stores/taskStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 import { getDateFnsLocale } from '@/lib/i18n/dateFnsLocale';
 import { getTasksForDate } from '@/lib/utils/taskUtils';
@@ -15,7 +15,7 @@ interface DayTasksPanelProps {
 }
 
 export function DayTasksPanel({ selectedDate, onTaskClick }: DayTasksPanelProps) {
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const dateFnsLocale = getDateFnsLocale(locale);
     const statusLabels: Record<string, string> = {
@@ -30,7 +30,7 @@ export function DayTasksPanel({ selectedDate, onTaskClick }: DayTasksPanelProps)
     const dateLabel = format(selectedDate, locale === 'en' ? 'MMM d, EEE' : 'M月d日(E)', { locale: dateFnsLocale });
 
     return (
-        <div>
+        <div suppressHydrationWarning>
             {tasksForDay.length === 0 ? (
                 <p className="text-apple-gray-500 text-sm">{t.noTasksOnDay}</p>
             ) : (
@@ -50,7 +50,7 @@ export function DayTasksPanel({ selectedDate, onTaskClick }: DayTasksPanelProps)
                                 </div>
                                 {task.dueDate && (
                                     <p className="text-xs text-apple-gray-500 mt-1">
-                                        {t.due}: {format(new Date(task.dueDate), locale === 'en' ? 'MMM d' : 'M/d', { locale: dateFnsLocale })}
+                                        <span suppressHydrationWarning>{t.due}: {format(new Date(task.dueDate), locale === 'en' ? 'MMM d' : 'M/d', { locale: dateFnsLocale })}</span>
                                     </p>
                                 )}
                             </button>

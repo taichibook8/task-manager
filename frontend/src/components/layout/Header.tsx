@@ -3,14 +3,14 @@
 import React from 'react';
 import { usePathname } from 'next/navigation';
 import { useAuthStore } from '@/lib/stores/authStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 import { QuickAdd } from '../tasks/QuickAdd';
 
 export function Header() {
     const { user } = useAuthStore();
     const pathname = usePathname();
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const showQuickAdd = pathname === '/dashboard' || pathname === '/dashboard/tasks' || pathname === '/dashboard/today';
 

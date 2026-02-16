@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/lib/stores/authStore';
 import { useThemeStore } from '@/lib/stores/themeStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Header } from '@/components/layout/Header';
@@ -14,7 +14,7 @@ import { useKeyboardShortcutsDescriptions } from '@/hooks/useKeyboardShortcuts';
 
 export default function SettingsPage() {
     const router = useRouter();
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const shortcuts = useKeyboardShortcutsDescriptions();
     const { user, isAuthenticated, loadUser } = useAuthStore();

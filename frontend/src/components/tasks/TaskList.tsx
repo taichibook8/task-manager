@@ -3,7 +3,7 @@
 import React, { useEffect, useCallback } from 'react';
 import { useTaskStore } from '@/lib/stores/taskStore';
 import { useCategoryStore } from '@/lib/stores/categoryStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 import { TaskCard } from './TaskCard';
 import { TaskStatus, Priority } from '@/lib/types';
@@ -13,7 +13,7 @@ interface TaskListProps {
 }
 
 export function TaskList({ onTaskClick }: TaskListProps) {
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const {
         tasks,

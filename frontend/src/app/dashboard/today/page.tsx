@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/lib/stores/authStore';
 import { useTaskStore } from '@/lib/stores/taskStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Header } from '@/components/layout/Header';
@@ -16,7 +16,7 @@ import { Task } from '@/lib/types';
 
 export default function TodayPage() {
     const router = useRouter();
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const { user, isAuthenticated, loadUser } = useAuthStore();
     const { tasks, fetchTasks, updateTask, deleteTask } = useTaskStore();

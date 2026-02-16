@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/lib/stores/authStore';
 import { useTaskStore } from '@/lib/stores/taskStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations, interpolate } from '@/lib/i18n/translations';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Header } from '@/components/layout/Header';
@@ -16,7 +16,7 @@ import { TaskTemplate, TaskTemplateItem, Priority } from '@/lib/types';
 
 export default function TemplatesPage() {
     const router = useRouter();
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const priorityLabels: Record<Priority, string> = {
         LOW: t.priorityLow,

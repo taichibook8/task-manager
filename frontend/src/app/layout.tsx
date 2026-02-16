@@ -19,7 +19,7 @@ export default function RootLayout({
                 <link rel="manifest" href="/manifest.json" />
                 <meta name="theme-color" content="#007AFF" />
             </head>
-            <body className="antialiased h-full overflow-hidden bg-apple-gray-50 dark:bg-apple-gray-900 text-apple-gray-900 dark:text-apple-gray-100">
+            <body className="antialiased h-full overflow-hidden bg-apple-gray-50 dark:bg-apple-gray-900 text-apple-gray-900 dark:text-apple-gray-100" suppressHydrationWarning>
                 <ThemeProvider>{children}</ThemeProvider>
             </body>
         </html>

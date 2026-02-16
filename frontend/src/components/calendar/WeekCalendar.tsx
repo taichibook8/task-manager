@@ -3,7 +3,7 @@
 import React, { useMemo } from 'react';
 import { useCalendarStore } from '@/lib/stores/calendarStore';
 import { useTaskStore } from '@/lib/stores/taskStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations, getWeekdays } from '@/lib/i18n/translations';
 import { getWeekDays, formatMonth, formatYear, formatDate } from '@/lib/utils/calendar';
 import { getTasksForDate, getTaskLaneMapForWeek } from '@/lib/utils/taskUtils';
@@ -19,7 +19,7 @@ const GRID_COLS = 'repeat(7, minmax(0, 1fr))';
 const GRID_ROWS_WEEK = `${GRID_HEADER_ROW} minmax(0, 1fr)`;
 
 export function WeekCalendar({ onTaskClick }: WeekCalendarProps) {
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const weekdays = getWeekdays(locale);
     const { currentDate, nextWeek, prevWeek, goToToday, selectDateAndSwitchToDayView, viewMode, setViewMode } = useCalendarStore();
@@ -58,7 +58,7 @@ export function WeekCalendar({ onTaskClick }: WeekCalendarProps) {
                     </svg>
                 </button>
                 <div className="flex items-center gap-4 flex-wrap">
-                    <h2 className="text-xl md:text-2xl font-bold text-apple-gray-900 dark:text-apple-gray-100">
+                    <h2 className="text-xl md:text-2xl font-bold text-apple-gray-900 dark:text-apple-gray-100" suppressHydrationWarning>
                         {formatYear(currentDate, locale)} {formatMonth(currentDate, locale)} {t.viewWeek}
                     </h2>
                     <div className="flex rounded-xl overflow-hidden border border-apple-gray-200 dark:border-apple-gray-600">

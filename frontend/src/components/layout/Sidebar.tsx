@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuthStore } from '@/lib/stores/authStore';
 import { useTaskStore } from '@/lib/stores/taskStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 
 const navigation = [
@@ -59,7 +59,7 @@ const navigation = [
 
 export function Sidebar() {
     const pathname = usePathname();
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const { logout } = useAuthStore();
     const resetTasks = useTaskStore((s) => s.resetTasks);

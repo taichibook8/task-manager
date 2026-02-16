@@ -1,9 +1,11 @@
 'use client';
 
 import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
-    const { locale, setLocale } = useLocaleStore();
+    const locale = useSafeLocale();
+    const setLocale = useLocaleStore((s) => s.setLocale);
 
     return (
         <div className="min-h-screen flex flex-col bg-apple-gray-50 dark:bg-apple-gray-900">

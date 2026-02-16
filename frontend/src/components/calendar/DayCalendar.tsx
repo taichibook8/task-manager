@@ -14,7 +14,7 @@ import {
 } from '@/lib/utils/taskUtils';
 import { format } from 'date-fns';
 import type { Task } from '@/lib/types';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 import { getDateFnsLocale } from '@/lib/i18n/dateFnsLocale';
 
@@ -32,7 +32,7 @@ function getTaskColor(task: Task): string {
 }
 
 export function DayCalendar({ onTaskClick, onAddEvent }: DayCalendarProps) {
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const dateFnsLocale = getDateFnsLocale(locale);
     const { currentDate, nextDay, prevDay, goToToday, viewMode, setViewMode } = useCalendarStore();
@@ -67,7 +67,7 @@ export function DayCalendar({ onTaskClick, onAddEvent }: DayCalendarProps) {
                     </svg>
                 </button>
                 <div className="flex items-center gap-4 flex-wrap">
-                    <h2 className="text-xl md:text-2xl font-bold text-apple-gray-900 dark:text-apple-gray-100">
+                    <h2 className="text-xl md:text-2xl font-bold text-apple-gray-900 dark:text-apple-gray-100" suppressHydrationWarning>
                         {formatYear(currentDate, locale)} {formatMonth(currentDate, locale)} {currentDate.getDate()}{locale === 'en' ? '' : '日'}
                     </h2>
                     <div className="flex rounded-xl overflow-hidden border border-apple-gray-200 dark:border-apple-gray-600">
@@ -106,7 +106,7 @@ export function DayCalendar({ onTaskClick, onAddEvent }: DayCalendarProps) {
                 {t.today}
             </button>
 
-            <p className="text-sm text-apple-gray-600 dark:text-apple-gray-400 mb-2 flex-shrink-0">
+            <p className="text-sm text-apple-gray-600 dark:text-apple-gray-400 mb-2 flex-shrink-0" suppressHydrationWarning>
                 {format(currentDate, locale === 'en' ? 'MMM d, EEE' : 'M月d日(E)', { locale: dateFnsLocale })}
             </p>
 

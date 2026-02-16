@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useCategoryStore } from '@/lib/stores/categoryStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 import { Button } from '../ui/Button';
 
@@ -20,7 +20,7 @@ const PRESET_COLORS = [
 const PRESET_ICONS = ['📁', '💼', '🏠', '🎯', '💡', '🎨', '📊', '🔧', '📚', '🎓', '💰', '🎮'];
 
 export function CategoryManager() {
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const { categories, fetchCategories, createCategory, updateCategory, deleteCategory, isLoading, error } = useCategoryStore();
 

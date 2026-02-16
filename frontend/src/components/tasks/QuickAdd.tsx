@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useTaskStore } from '@/lib/stores/taskStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations } from '@/lib/i18n/translations';
 import { parseNaturalLanguageInput } from '@/lib/utils/naturalLanguageDate';
 
@@ -12,7 +12,7 @@ interface QuickAddProps {
 }
 
 export function QuickAdd({ placeholder, onTaskCreated }: QuickAddProps) {
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const resolvedPlaceholder = placeholder ?? t.quickAddPlaceholder;
     const [title, setTitle] = useState('');

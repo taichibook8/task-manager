@@ -125,6 +125,7 @@ export function DateCell({
                 <div
                     className="flex items-center flex-shrink-0"
                     style={{ minHeight: DATE_ROW_HEIGHT, height: DATE_ROW_HEIGHT }}
+                    suppressHydrationWarning
                 >
                     {isTodayDate && isCurrentMonth ? (
                         <span className="inline-flex items-center justify-center w-6 h-6 flex-shrink-0 text-xs font-bold rounded-full bg-apple-blue text-white">

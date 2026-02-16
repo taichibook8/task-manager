@@ -4,11 +4,9 @@ import type { Locale } from '@/lib/i18n/translations';
 
 const LOCALE_KEY = 'task-manager-locale';
 
+/** SSR・ハイドレーション対策: サーバーとクライアント初回で同じ値にするため常に 'ja' を初期値に。実際の locale は persist 復元後に useSafeLocale で利用。 */
 function getDefaultLocale(): Locale {
-    if (typeof navigator === 'undefined') return 'ja';
-    const lang = navigator.language.toLowerCase();
-    if (lang.startsWith('ja')) return 'ja';
-    return 'en';
+    return 'ja';
 }
 
 interface LocaleState {

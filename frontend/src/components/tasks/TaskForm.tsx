@@ -6,7 +6,7 @@ import { Button } from '../ui/Button';
 import { ConfirmModal } from '../ui/ConfirmModal';
 import { useCategoryStore } from '@/lib/stores/categoryStore';
 import { useTagStore } from '@/lib/stores/tagStore';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useSafeLocale } from '@/hooks/useSafeLocale';
 import { getTranslations, interpolate } from '@/lib/i18n/translations';
 import * as subtaskApi from '@/lib/api/subtasks';
 import * as milestoneApi from '@/lib/api/milestones';
@@ -25,7 +25,7 @@ const PRESET_COLORS = [
 
 
 export function TaskForm({ task, onSubmit, onCancel, onDelete, isLoading = false }: TaskFormProps) {
-    const locale = useLocaleStore((s) => s.locale);
+    const locale = useSafeLocale();
     const t = getTranslations(locale);
     const statusOptions = [
         { value: 'TODO' as const, label: t.statusTodo },
